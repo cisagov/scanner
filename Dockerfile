@@ -122,7 +122,7 @@ RUN apt install --quiet --quiet --yes \
 # ln to remove the existing file and the -s instructs ln to create a symbolic link.
 ###
 COPY --from=compile-stage --chown=${CISA_USER}:${CISA_GROUP} ${VIRTUAL_ENV} ${VIRTUAL_ENV}
-RUN ln -fs "$(command -v python3)" "${VIRTUAL_ENV}"/bin/python3
+RUN ln --force --symbolic "$(command -v python3)" "${VIRTUAL_ENV}"/bin/python3
 ENV PATH="${VIRTUAL_ENV}/bin:$PATH"
 
 # Copy in our domain-scan checkout
@@ -132,7 +132,7 @@ COPY --from=compile-stage --chown=${CISA_USER}:${CISA_GROUP} ${CISA_HOME}/domain
 # Clean up aptitude cruft
 ###
 RUN apt clean --quiet --quiet
-RUN rm -rf /var/lib/apt/lists/*
+RUN rm --force --recursive /var/lib/apt/lists/*
 
 ###
 # Setup working directory and entrypoint
