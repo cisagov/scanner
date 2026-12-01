@@ -182,6 +182,10 @@ Hub for a list of all the supported tags.
 | ----------- | ------- |
 | `/home/cisa/shared` | Output |
 
+This container runs as an unprivileged user (UID/GID 2048), so any host
+directory bind mounted to `/home/cisa/shared` must be writable by UID
+2048 (e.g. `chown --recursive 2048:2048 <your_output_dir>`).
+
 ## Ports ##
 
 There are no ports exposed by this container.
