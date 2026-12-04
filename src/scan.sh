@@ -6,13 +6,13 @@ echo Creating artifacts folder...
 mkdir --parents "${SHARED_DIR}"/artifacts/
 
 echo Waiting for gatherer
-while [ "$(redis-cli --host redis get gathering_complete)" != "true" ]; do
+while [ "$(redis-cli -h redis get gathering_complete)" != "true" ]; do
   sleep 5
 done
 echo Gatherer finished
 
 # No longer needed
-redis-cli --host redis del gathering_complete
+redis-cli -h redis del gathering_complete
 
 # Run the https-scan scan
 echo Running domain-scan scan
@@ -68,4 +68,4 @@ mv "${SHARED_DIR}"/artifacts/results/trustymail.csv "${SHARED_DIR}"/artifacts
 mv "${SHARED_DIR}"/artifacts/{pshtt,trustymail}.csv "${SHARED_DIR}"/artifacts/results
 
 # Let redis know we're done
-redis-cli --host redis set scanning_complete true
+redis-cli -h redis set scanning_complete true
