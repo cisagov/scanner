@@ -32,7 +32,7 @@ expects the secrets in a different location.
 To run the `cisagov/scanner` image via Docker:
 
 ```console
-docker run cisagov/scanner:2.0.0-rc.3
+docker run cisagov/scanner:2.0.0
 ```
 
 ### Running with Docker Compose ###
@@ -45,7 +45,7 @@ docker run cisagov/scanner:2.0.0-rc.3
 
     services:
       scanner:
-        image: cisagov/scanner:2.0.0-rc.3
+        image: cisagov/scanner:2.0.0
         volumes:
           - type: bind
             source: <your_log_dir>
@@ -89,7 +89,7 @@ environment variables.  See the
 
     services:
       scanner:
-        image: cisagov/scanner:2.0.0-rc.3
+        image: cisagov/scanner:2.0.0
         volumes:
           - type: bind
             source: <your_log_dir>
@@ -126,7 +126,7 @@ environment variables.  See the
 1. Pull the new image:
 
     ```console
-    docker pull cisagov/scanner:2.0.0-rc.3
+    docker pull cisagov/scanner:2.0.0
     ```
 
 1. Recreate and run the container by following the [previous instructions](#running-with-docker).
@@ -162,11 +162,11 @@ and then update dependencies as you would above.
 The images of this container are tagged with [semantic
 versions](https://semver.org) of the underlying example project that they
 containerize.  It is recommended that most users use a version tag (e.g.
-`:2.0.0-rc.3`).
+`:2.0.0`).
 
 | Image:tag | Description |
 | --------- | ----------- |
-| `cisagov/scanner:2.0.0-rc.3` | An exact release version. |
+| `cisagov/scanner:2.0.0` | An exact release version. |
 | `cisagov/scanner:2.0` | The most recent release matching the major and minor version numbers. |
 | `cisagov/scanner:2` | The most recent release matching the major version number. |
 | `cisagov/scanner:edge` | The most recent image built from a merge into the `develop` branch of this repository. |
@@ -230,7 +230,7 @@ Build the image locally using this git repository as the [build context](https:/
 
 ```console
 docker build \
-  --tag cisagov/scanner:2.0.0-rc.3 \
+  --tag cisagov/scanner:2.0.0 \
   https://github.com/cisagov/scanner.git#develop
 ```
 
@@ -261,7 +261,7 @@ Docker:
       --file Dockerfile-x \
       --platform linux/amd64 \
       --output type=docker \
-      --tag cisagov/scanner:2.0.0-rc.3 .
+      --tag cisagov/scanner:2.0.0 .
     ```
 
 ## Contributing ##
